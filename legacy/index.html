@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html ng-app="ticketsApp">
+<head>
+  <meta charset="utf-8">
+  <title>Tickets — AngularJS (legacy)</title>
+  <script src="https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="TicketsCtrl">
+  <h1>Support tickets ({{ openCount() }} open)</h1>
+
+  <form ng-submit="add()">
+    <input ng-model="newTitle" placeholder="New ticket title">
+    <select ng-model="newPriority">
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <button type="submit">Add</button>
+  </form>
+
+  <label><input type="checkbox" ng-model="showDone"> Show done</label>
+
+  <ul>
+    <li ng-repeat="t in tickets | filter:visible track by t.id" ng-class="{done: t.done}">
+      <input type="checkbox" ng-checked="t.done" ng-click="toggle(t)">
+      {{ t.title }} — {{ t.priority | priorityLabel }}
+      <button ng-click="remove(t)">✕</button>
+    </li>
+  </ul>
+  <p ng-if="tickets.length === 0">No tickets.</p>
+</body>
+</html>
